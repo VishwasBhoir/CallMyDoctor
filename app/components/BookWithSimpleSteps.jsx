@@ -10,6 +10,7 @@ import {
 import { LinearGradient } from "expo-linear-gradient";
 import { useRoute } from "@react-navigation/native";
 import { trackLead } from "./../services/leadTracker";
+import { Ionicons, FontAwesome6, Feather } from "@expo/vector-icons";
 
 const PHONE = "+97145490700";
 const WHATSAPP_PHONE = "+97145490700";
@@ -38,15 +39,24 @@ export default function BookWithSimpleSteps() {
 						pediatrician’s visit at home.
 					</Text>
 
-					<View>
-						<View>
-							<Text>1. Call Us 24/7 To Schedule A Pediatrician Home Visit</Text>
+					<View style={styles.bookingStepsContainer}>
+						<View style={styles.step}>
+							<Feather name="phone" size={30} />
+							<Text style={styles.stepsText}>
+								Call Us 24/7 To Schedule A Pediatrician Home Visit
+							</Text>
 						</View>
-						<View>
-							<Text>2. Share Your Location & Doctor Will Reach In 30 Mins</Text>
+						<View style={styles.step}>
+							<Feather name="map-pin" size={30} />
+							<Text style={styles.stepsText}>
+								Share Your Location & Doctor Will Reach In 30 Mins
+							</Text>
 						</View>
-						<View>
-							<Text>1. Give Your Child Quality Pediatric Care</Text>
+						<View style={styles.step}>
+							<FontAwesome6 name="heart" size={30} />
+							<Text style={styles.stepsText}>
+								Give Your Child Quality Pediatric Care
+							</Text>
 						</View>
 					</View>
 				</View>
@@ -113,5 +123,18 @@ const styles = StyleSheet.create({
 		width: "100%",
 		height: 250,
 		borderRadius: 12,
+	},
+
+	bookingStepsContainer: {
+		flexDirection: "row",
+		justifyContent: "center",
+	},
+	step: {
+		width: "30%",
+		alignItems: "center",
+	},
+
+	stepsText: {
+		textAlign: "center",
 	},
 });

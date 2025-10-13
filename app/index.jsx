@@ -12,56 +12,59 @@ import PediatricianHomeVisit from "./components/PediatricianHomeVisit";
 import WhyChooseUs from "./components/WhyChooseUs";
 import BookWithSimpleSteps from "./components/BookWithSimpleSteps";
 
-import { useRoute } from '@react-navigation/native';
-import { trackLead } from './services/leadTracker';
+import { useRoute } from "@react-navigation/native";
+import { trackLead } from "./services/leadTracker";
+import Benefits from "./components/Benefits";
+import RequestCallback from "./components/RequestCallback";
 
-const PHONE = '+918888888888';
-const WHATSAPP_PHONE = '+918888888888';
+const PHONE = "+918888888888";
+const WHATSAPP_PHONE = "+918888888888";
 
 const Home = () => {
+	const route = useRoute();
+	const routeName = route?.name;
 
+	async function onWhatsAppPress() {
+		// track lead
+		await trackLead({
+			buttonId: "whatsapp-btn",
+			formData,
+			routeName,
+		});
 
-    const route = useRoute();
-  const routeName = route?.name;
+		// open WhatsApp
+		const message = `Hi, I'm ${formData.name || "interested in your service"}`;
+		const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
+			message
+		)}`;
+		Linking.openURL(url).catch(err => {
+			console.warn("open whatsapp failed", err);
+			Alert.alert("Could not open WhatsApp");
+		});
+	}
 
-  async function onWhatsAppPress() {
-    // track lead
-    await trackLead({
-      buttonId: 'whatsapp-btn',
-      formData,
-      routeName,
-    });
+	async function onCallPress() {
+		await trackLead({
+			buttonId: "call-btn",
+			formData,
+			routeName,
+		});
 
-    // open WhatsApp
-    const message = `Hi, I'm ${formData.name || 'interested in your service'}`;
-    const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
-    Linking.openURL(url).catch(err => {
-      console.warn('open whatsapp failed', err);
-      Alert.alert('Could not open WhatsApp');
-    });
-  }
-
-  async function onCallPress() {
-    await trackLead({
-      buttonId: 'call-btn',
-      formData,
-      routeName,
-    });
-
-    const url = `tel:${PHONE}`;
-    Linking.openURL(url).catch(err => {
-      console.warn('call failed', err);
-      Alert.alert('Could not start call');
-    });
-  }
-
+		const url = `tel:${PHONE}`;
+		Linking.openURL(url).catch(err => {
+			console.warn("call failed", err);
+			Alert.alert("Could not start call");
+		});
+	}
 
 	return (
 		<View style={styles.container}>
 			<ScrollView showsVerticalScrollIndicator={false}>
 				<PediatricianHomeVisit />
-        <WhyChooseUs />
-        <BookWithSimpleSteps/>
+				<WhyChooseUs />
+				<BookWithSimpleSteps />
+				<Benefits />
+				<RequestCallback />
 			</ScrollView>
 			<View
 				style={{

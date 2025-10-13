@@ -8,11 +8,11 @@ import {
 	ScrollView,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
-import { useRoute } from '@react-navigation/native';
-import { trackLead } from './../services/leadTracker';
+import { useRoute } from "@react-navigation/native";
+import { trackLead } from "./../services/leadTracker";
 
-const PHONE = '+97145490700';
-const WHATSAPP_PHONE = '+97145490700';
+const PHONE = "+97145490700";
+const WHATSAPP_PHONE = "+97145490700";
 
 export default function PediatricianHomeVisit() {
 	const getData = () => {
